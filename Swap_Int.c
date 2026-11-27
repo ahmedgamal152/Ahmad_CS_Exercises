@@ -1,24 +1,6 @@
 //team with "Francesco Fracas"
 #include <unistd.h>
 
-void print_int(int n)
-{
-    unsigned int u;
-    char c;
-
-    if (n < 0)
-    {
-        write(1, "-", 1);
-        u = -(unsigned int)n;
-    }
-    else
-        u = n;
-    if (u >= 10)
-        print_int(u / 10);
-    c = (u % 10) + '0';
-    write(1, &c, 1);
-}
-
 void Swap_Int(int *a, int *b)
 {
     int temp;
@@ -26,19 +8,35 @@ void Swap_Int(int *a, int *b)
     temp = *a;
     *a = *b;
     *b = temp;
-    print_int(*a);
-    write(1, " ", 1);
-    print_int(*b);
-    write(1, "\n", 1);
 }
 
-int main(void)
+void Print_Int(int n)
 {
-    int x;
-    int y;
+    char digit;
 
-    x = 42;
-    y = -5;
+    if (n < 0)
+    {
+        write(1, "-", 1);
+        n = -n;
+    }
+
+    if (n >= 10)
+        Print_Int(n / 10);
+
+    digit = (n % 10) + '0';
+    write(1, &digit, 1);
+}
+
+int main()
+{
+    int x = 33, y = 99;
+
     Swap_Int(&x, &y);
-    return (0);
+
+    write(1, "x = ", 4);
+    Print_Int(x);
+    write(1, ", y = ", 5);
+    Print_Int(y);
+
+    return 0;
 }
